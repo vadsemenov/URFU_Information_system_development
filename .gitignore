@@ -1,0 +1,14 @@
+# Кэш Питона
+__pycache__/
+data/
+*.pyc
+*.pyo
+*.pyd 
+
+# DB
+*.db 
+*.sqlite 
+*.sqlite3
+
+# Sys
+.DS_Store
