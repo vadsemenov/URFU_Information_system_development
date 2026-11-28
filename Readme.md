@@ -1,5 +1,10 @@
 # Задание
 
+**Ссылки на проект:**
+
+- GitHub-репозиторий: https://github.com/vadsemenov/URFU_Information_system_development
+- Образы на Docker Hub: https://hub.docker.com/repositories/vadsemenov
+
 1. Разработайте два микросервиса на базе **FastAPI**:
    - **ToDo-сервис**, который реализует CRUD-операции для списка задач с хранением данных в SQLite.
    - **Сервис сокращения URL (Short URL)**, который создаёт короткие ссылки для длинных URL, перенаправляет по короткому идентификатору и предоставляет информацию о ссылке. Он также должен хранить данные в SQLite.
@@ -88,8 +93,8 @@
    Соберите образы локально:
 
    ```bash
-   docker build -t <ваш_логин_hub>/todo-service:latest todo_app/
-   docker build -t <ваш_логин_hub>/shorturl-service:latest shorturl_app/
+   docker build -t vadsemenov/todo-service:latest todo_app/
+   docker build -t vadsemenov/shorturl-service:latest shorturl_app/
    ```
 
 2. Войдите в Docker Hub:
@@ -103,15 +108,15 @@
    Сделайте пуш образов:
 
    ```bash
-   docker push <ваш_логин_hub>/todo-service:latest
-   docker push <ваш_логин_hub>/shorturl-service:latest
+   docker push vadsemenov/todo-service:latest
+   docker push vadsemenov/shorturl-service:latest
    ```
 
 4. После этого образы будут доступны в Docker Hub, и вы сможете запускать их на любом хосте, имеющем доступ к Docker Hub:
 
    ```bash
-   docker run -d -p 8000:80 -v todo_data:/app/data <ваш_логин_hub>/todo-service:latest
-   docker run -d -p 8001:80 -v shorturl_data:/app/data <ваш_логин_hub>/shorturl-service:latest
+   docker run -d -p 8000:80 -v todo_data:/app/data vadsemenov/todo-service:latest
+   docker run -d -p 8001:80 -v shorturl_data:/app/data vadsemenov/shorturl-service:latest
    ```
 
 ---
